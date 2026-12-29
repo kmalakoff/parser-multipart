@@ -121,4 +121,18 @@ describe('Parser', () => {
     parser.push('Content-Type: application/text; charset=UTF-8');
     assert.throws(() => parser.push('Not-A-Header'));
   });
+
+  describe('issue #127', () => {
+    const part = (body: string) => ['--batch', 'Content-Type: application/http', '', 'HTTP/1.1 200 OK', 'Content-Type: text/plain', '', body, '--batch--'].join('\r\n');
+
+    it('keeps empty lines inside a part body', async () => {
+      const [res] = new Parser({ 'content-type': 'multipart/mixed; boundary=batch' }).parse(part('first paragraph\r\n\r\nsecond paragraph')).responses;
+      assert.equal(await (res as unknown as Response).text(), 'first paragraph\r\n\r\nsecond paragraph');
+    });
+
+    it('unquotes a quoted boundary parameter', async () => {
+      const [res] = new Parser({ 'content-type': 'multipart/mixed; boundary="batch"' }).parse(part('ok')).responses;
+      assert.equal(await (res as unknown as Response).text(), 'ok');
+    });
+  });
 });

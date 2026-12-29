@@ -36,9 +36,10 @@ describe('Part', () => {
     assert.throws(() => part.push(null));
   });
 
-  it('error: unexpected content-type', () => {
+  it('non-http content-type keeps the whole body, empty lines included', async () => {
     const part = new Part();
-    assert.throws(() => part.parse('Content-Type: unexpected\n\nHTTP/1.1 200 OK\nContent-Type: application/text; charset=UTF-8\n\ntext\n'));
+    part.parse('Content-Type: unexpected\n\nHTTP/1.1 200 OK\nContent-Type: application/text; charset=UTF-8\n\ntext\n');
+    assert.equal(await part.response.text(), 'HTTP/1.1 200 OK\r\nContent-Type: application/text; charset=UTF-8\r\n\r\ntext');
   });
 
   it('json', async () => {

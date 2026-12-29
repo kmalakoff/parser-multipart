@@ -43,9 +43,10 @@ export default class MultipartParser {
 
     // boundary
     if (!this.headers.boundary) throw new Error('Invalid Content Type: no boundary');
-    this.boundary = `--${this.headers.boundary}`;
+    const boundary = this.headers.boundary.replace(/^"(.*)"$/, '$1');
+    this.boundary = `--${boundary}`;
     if (this._parsingState) {
-      this._parsingState.boundaryEnd = `--${this.headers.boundary}--`;
+      this._parsingState.boundaryEnd = `--${boundary}--`;
       this._parsingState.status = ParseStatus.Parts;
     }
   }

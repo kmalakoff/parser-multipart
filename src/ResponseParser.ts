@@ -45,7 +45,10 @@ export default class MultipartResponse {
     if (!this._parsingState) throw new Error('Attempting to parse a completed response');
     if (line === null) {
       if (this._parsingState.status !== ParseStatus.Body) throw new Error('Unexpected parsing state');
-      this.body = this._parsingState.lines.join('\r\n');
+      const lines = this._parsingState.lines;
+      // a single blank line may precede the closing boundary; it is not part of the body
+      if (lines.length && !lines[lines.length - 1].length) lines.pop();
+      this.body = lines.join('\r\n');
       this._parsingState = null;
       return;
     }
@@ -54,8 +57,7 @@ export default class MultipartResponse {
       if (!line.length) this._parsingState.status = ParseStatus.Body;
       else if (!parseStatus(this.headers as BodyHeaders, line)) parseHeader((this.headers as BodyHeaders).headers, line, ':');
     } else if (this._parsingState.status === ParseStatus.Body) {
-      if (!line.length) this.push(null);
-      else this._parsingState.lines.push(line);
+      this._parsingState.lines.push(line);
     }
   }
 
