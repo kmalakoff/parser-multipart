@@ -1,6 +1,6 @@
-import parseHeader from './lib/parseHeader.ts';
-import parseText from './lib/parseText.ts';
-import MultipartResponse from './ResponseParser.ts';
+import parseHeader from './lib/parse-header.ts';
+import parseText from './lib/parse-text.ts';
+import MultipartResponse from './response-parser.ts';
 
 export const ParseStatus = {
   Headers: 1,

@@ -1,8 +1,8 @@
-import BodyHeaders from './lib/BodyHeaders.ts';
-import parseHeader from './lib/parseHeader.ts';
-import parseStatus from './lib/parseStatus.ts';
-import parseText from './lib/parseText.ts';
-import ResponseParsed from './ResponseParsed.ts';
+import BodyHeaders from './lib/body-headers.ts';
+import parseHeader from './lib/parse-header.ts';
+import parseStatus from './lib/parse-status.ts';
+import parseText from './lib/parse-text.ts';
+import ResponseParsed from './response-parsed.ts';
 
 export const ParseStatus = {
   Headers: 1,

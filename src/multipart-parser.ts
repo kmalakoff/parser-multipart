@@ -1,6 +1,6 @@
-import parseHeader from './lib/parseHeader.ts';
-import parseText from './lib/parseText.ts';
-import PartParser from './PartParser.ts';
+import parseHeader from './lib/parse-header.ts';
+import parseText from './lib/parse-text.ts';
+import PartParser from './part-parser.ts';
 
 export const ParseStatus = {
   Parts: 1,

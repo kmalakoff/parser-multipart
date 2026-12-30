@@ -1,6 +1,6 @@
-import type BodyHeaders from './lib/BodyHeaders.ts';
-import HeadersPolyfill from './lib/HeadersPolyfill.ts';
-import type ResponseParser from './ResponseParser.ts';
+import type BodyHeaders from './lib/body-headers.ts';
+import HeadersPolyfill from './lib/headers-polyfill.ts';
+import type ResponseParser from './response-parser.ts';
 
 // import type { Response, ResponseType} from 'fetch'
 
